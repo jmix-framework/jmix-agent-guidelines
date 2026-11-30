@@ -35,7 +35,7 @@ of this and no gates.
 - Enum used by an entity: `jmix-create-enum`
 - List view: `jmix-create-list-view`
 - Detail view: `jmix-create-detail-view`
-- Inline editing of composition children (property-bound container, no query loader): `jmix-create-composition-detail-view`
+- Composition children edited in dialogs from the parent's detail view (property-bound container, no query loader): `jmix-create-composition-detail-view`
 - Service-layer business logic: `jmix-create-service`
 - Code outside a user request (Quartz/`@Scheduled` job, `@Async`, startup runner, message listener): `jmix-run-background-code`
 - Detail dialog from a button/action, or master-row selection → filtered child grid: `jmix-add-dialog-detail-flow`
