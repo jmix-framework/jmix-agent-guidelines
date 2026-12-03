@@ -49,9 +49,8 @@ timer (metric) and a span (trace). Everything is off by default.
 
 - In Prometheus, dots become underscores and the unit is appended:
   `jmix.ui.views` → `jmix_ui_views_seconds_count|sum|max`, tag `view.id` → label `view_id`.
-- Over OTLP the unit is `milliseconds`, the max is `jmix_ui_views_max_milliseconds`, there
-  is no `instance` label, and exemplars (Jmix 3.1+) come only with `_bucket` series. The Jmix Grafana
-  dashboards need metrics from `/actuator/prometheus`; traces and logs still go over OTLP.
+- Over OTLP the unit is `milliseconds`, the max is `jmix_ui_views_max_milliseconds`, there is no `instance`
+  label, and exemplars (Jmix 3.1+) come only with `_bucket`: the Jmix Grafana dashboards need `/actuator/prometheus`.
 - Data loading spans also carry `jpql.query` and `jpql.parameters`; all spans carry
   `jmix.user.username` (`jmix.core.use-user-info-for-observation=false` removes it).
 
