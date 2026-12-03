@@ -48,9 +48,9 @@ scrape_configs:
       - targets: ["host.docker.internal:8080"]
 ```
 
-With `grafana/otel-lgtm`, add the job to the Prometheus of the image; do not start a
-second Prometheus. The image has no scrape jobs, runs with exemplar storage, and its
-Prometheus data source already links `trace_id` to Tempo. Copy its config and mount it back:
+With `grafana/otel-lgtm`, add the job to the Prometheus of the image. It has no scrape jobs,
+stores exemplars, and its Grafana data source already links `trace_id` to Tempo. Copy its
+config, add the job and mount the file back:
 
 ```bash
 docker run --rm --entrypoint cat grafana/otel-lgtm /otel-lgtm/prometheus.yaml > prometheus.yaml
@@ -68,7 +68,9 @@ Check:
 3. The target is up: `curl -s localhost:9090/api/v1/targets` shows the job with `"health":"up"`.
 4. Exemplars are stored. Open a view, wait one scrape interval, then
    ```bash
-   curl -s -G localhost:9090/api/v1/query_exemplars      --data-urlencode 'query=jmix_ui_views_seconds_count'      --data-urlencode "start=$(( $(date +%s) - 900 ))" --data-urlencode "end=$(date +%s)"
+   curl -s -G localhost:9090/api/v1/query_exemplars \
+     --data-urlencode 'query=jmix_ui_views_seconds_count' \
+     --data-urlencode "start=$(( $(date +%s) - 900 ))" --data-urlencode "end=$(date +%s)"
    ```
    returns series with `trace_id`. An empty `data` with tracing on means the scrape format
    is protobuf: check `scrape_protocols`.
